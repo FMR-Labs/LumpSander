@@ -1,0 +1,65 @@
+
+#include "LumpSanderGUI.h"
+#include "IControls.h"
+#include "../FMR_Library/FMR_Pedal/PedalFactory.h"
+
+void LumpSanderGUI::Build(iplug::igraphics::IGraphics* pGraphics, float x, float y, int slot, bool displayLed)
+{
+	using namespace iplug::igraphics;
+
+	const IBitmap knobBitmap   = pGraphics->LoadBitmap(KNOB_NUM_FN, 101);
+	const IBitmap rotaryBitmap = pGraphics->LoadBitmap(ROTARY_8_FN, 8);
+	const IBitmap switchBitmap = pGraphics->LoadBitmap(SWITCH_H_FN, 3);
+	const IBitmap footswBitmap = pGraphics->LoadBitmap(FOOTSW_FN, 2);
+	const IBitmap boitierBitmap = pGraphics->LoadBitmap(BOITIER_FN, 1);
+
+	const IBitmap fondBitmap = pGraphics->LoadBitmap(LUMPSANDER_FN, 1);
+
+	auto at = [&](const IRECT& r) { return r.GetTranslated(x, y); };
+
+	const IRECT boitier = at(IRECT(0, 0, 266, 535));
+	const IRECT LedGate = at(IRECT(0, 320, 92, 418));
+	const IRECT LedComp = at(IRECT(97, 320, 179, 418));
+	const IRECT LedSat  = at(IRECT(174, 320, 266, 418));
+	const IRECT faceAvant = at(IRECT(7, 48, 259, 528));
+
+// 46 - 104 - 162 - 220
+// 46 -    133    - 220
+	const IRECT levelKnob   = at(IRECT(6, 68, 86, 148));
+	const IRECT attackKnob  = at(IRECT(64, 68, 144, 148));
+	const IRECT releaseKnob = at(IRECT(122, 68, 202, 148));
+	const IRECT ratioKnob   = at(IRECT(180, 68, 260, 148));
+
+	const IRECT gateKnob = at(IRECT(6, 190, 86, 270));
+	const IRECT typeKnob = at(IRECT(93, 190, 173, 270));
+	const IRECT gainKnob = at(IRECT(180, 190, 260, 270));
+
+	const IRECT noiseSwitch = at(IRECT(6, 277, 86, 357));
+	const IRECT kneeSwitch  = at(IRECT(93, 277, 173, 357));
+	const IRECT mixSwitch   = at(IRECT(180, 277, 260, 357));
+
+	const IRECT footSw = at(IRECT(84, 414, 182, 512));
+  
+	pGraphics->AttachControl(new IBitmapControl(boitier, boitierBitmap));
+	pGraphics->AttachControl(new ILEDControl(LedGate, LedRouge), slot + LpSr_kCtrlLED_gate + kNumStartLED);
+	pGraphics->AttachControl(new ILEDControl(LedComp, LedRouge), slot + LpSr_kCtrlLED_comp + kNumStartLED);
+	pGraphics->AttachControl(new ILEDControl(LedSat, LedRouge),  slot + LpSr_kCtrlLED_sat  + kNumStartLED);
+	pGraphics->AttachControl(new IBitmapControl(faceAvant, fondBitmap));
+
+	pGraphics->AttachControl(new IBKnobControl(levelKnob,   knobBitmap, slot + LpSr_kLevel));
+	pGraphics->AttachControl(new IBKnobControl(attackKnob,  knobBitmap, slot + LpSr_kAttack));
+	pGraphics->AttachControl(new IBKnobControl(releaseKnob, knobBitmap, slot + LpSr_kRelease));
+	pGraphics->AttachControl(new IBKnobControl(ratioKnob,   knobBitmap, slot + LpSr_kRatio));
+
+	pGraphics->AttachControl(new IBKnobControl(gateKnob, knobBitmap,   slot + LpSr_kGate));
+	pGraphics->AttachControl(new IBKnobControl(typeKnob, rotaryBitmap, slot + LpSr_kType));
+	pGraphics->AttachControl(new IBKnobControl(gainKnob, knobBitmap,   slot + LpSr_kGain));
+
+	pGraphics->AttachControl(new IBKnobControl(noiseSwitch, switchBitmap, slot + LpSr_kNoise, EDirection::Horizontal));
+	pGraphics->AttachControl(new IBKnobControl(kneeSwitch,  switchBitmap, slot + LpSr_kKnee,  EDirection::Horizontal));
+	pGraphics->AttachControl(new IBKnobControl(mixSwitch,   switchBitmap, slot + LpSr_kMix,   EDirection::Horizontal));
+
+	pGraphics->AttachControl(new IBSwitchControl(footSw, footswBitmap, slot + LpSr_kFootSw));
+}
+
+PEDAL_FACTORY(LumpSander, LumpSanderDSP, LumpSanderGUI)
