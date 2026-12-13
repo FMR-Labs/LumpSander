@@ -35,7 +35,7 @@ Distributed as a free **Windows VST3** plugin by [FMR Labs](https://github.com/F
 
 ## How it works
 
-### Delay
+### Compressor
 
 | Control | Function |
 |---|---|
