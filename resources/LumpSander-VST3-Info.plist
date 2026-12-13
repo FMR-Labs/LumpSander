@@ -5,21 +5,21 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>English</string>
 	<key>CFBundleExecutable</key>
-	<string>IPlugEffect</string>
+	<string>LumpSander</string>
 	<key>CFBundleGetInfoString</key>
-	<string>IPlugEffect v1.0.0 Copyright 2025 Acme Inc</string>
+	<string>LumpSander v1.0.0 Copyright 2026 FMR Labs</string>
 	<key>CFBundleIdentifier</key>
-	<string>com.AcmeInc.vst3.IPlugEffect</string>
+	<string>com.AcmeInc.vst3.LumpSander</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>IPlugEffect</string>
+	<string>LumpSander</string>
 	<key>CFBundlePackageType</key>
 	<string>BNDL</string>
 	<key>CFBundleShortVersionString</key>
 	<string>1.0.0</string>
 	<key>CFBundleSignature</key>
-	<string>Ipef</string>
+	<string>LpSr</string>
 	<key>CFBundleVersion</key>
 	<string>1.0.0</string>
 	<key>CSResourcesFileMapped</key>

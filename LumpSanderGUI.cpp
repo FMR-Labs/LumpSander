@@ -3,6 +3,28 @@
 #include "IControls.h"
 #include "../FMR_Library/FMR_Pedal/PedalFactory.h"
 
+// Levier 2 positions sur bitmap à 3 frames : ne s'arrête jamais au milieu.
+class IBSnapLeverControl : public iplug::igraphics::IBKnobControl
+{
+public:
+  using IBKnobControl::IBKnobControl;
+
+  void OnMouseDrag(float x, float y, float dX, float dY, const iplug::igraphics::IMouseMod& mod) override
+  {
+    IBKnobControl::OnMouseDrag(x, y, dX, dY, mod);
+    SetValue(GetValue() < 0.5 ? 0.0 : 1.0);
+    SetDirty(true);                      // renvoie la valeur snappée au paramètre
+  }
+
+  void OnMouseUp(float x, float y, const iplug::igraphics::IMouseMod& mod) override
+  {
+    SetValue(GetValue() < 0.5 ? 0.0 : 1.0);
+    SetDirty(true);
+	
+	IBKnobControl::OnMouseUp(x, y, mod);
+  }
+};
+
 void LumpSanderGUI::Build(iplug::igraphics::IGraphics* pGraphics, float x, float y, int slot, bool displayLed)
 {
 	using namespace iplug::igraphics;
@@ -57,7 +79,7 @@ void LumpSanderGUI::Build(iplug::igraphics::IGraphics* pGraphics, float x, float
 
 	pGraphics->AttachControl(new IBKnobControl(noiseSwitch, switchBitmap, slot + LpSr_kNoise, EDirection::Horizontal));
 	pGraphics->AttachControl(new IBKnobControl(kneeSwitch,  switchBitmap, slot + LpSr_kKnee,  EDirection::Horizontal));
-	pGraphics->AttachControl(new IBKnobControl(mixSwitch,   switchBitmap, slot + LpSr_kMix,   EDirection::Horizontal));
+	pGraphics->AttachControl(new IBSnapLeverControl(mixSwitch,   switchBitmap, slot + LpSr_kMix,   EDirection::Horizontal));
 
 	pGraphics->AttachControl(new IBSwitchControl(footSw, footswBitmap, slot + LpSr_kFootSw));
 }

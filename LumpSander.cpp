@@ -9,7 +9,6 @@
 
 #include <algorithm>
 
-// utiliser struct Parameters et LumpSanderDSP::SetParam pour ne pas dupliquer les infos ?
 LumpSander::LumpSander(const InstanceInfo& info) : iplug::Plugin(info, MakeConfig(LpSr_kNumParams, kNumPresets))
 {
   GetParam(LpSr_kLevel)->InitInt("Level", 2048, 0, 4095);
