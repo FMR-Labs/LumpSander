@@ -59,11 +59,10 @@ public:
 	float CompRelease = 0.1f;
 	float CompRatio = 0.1f;
 	float NG_Threshold = 0.001f;
-	unsigned short int NG_Mode = 1;
-	unsigned short int Comp_Type = _Log_;
-	unsigned short int Env_Type = RMS;
+	unsigned char NG_Mode = 1;
+	unsigned char Comp_Type = _Log_;
+	unsigned char Env_Type = RMS;
 	float Volume = 1.f;
-    //unsigned short int Noise = 1;
     float CompKnee = 0.f;
     float Mix = 0.f;
     unsigned short int footSw = 1;

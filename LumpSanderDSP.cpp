@@ -225,7 +225,7 @@ void LumpSanderDSP::ProcessEngine(sample** inputs, sample** outputs, int nFrames
 	  // send all parameters to noisegate
 	  NoiseGate_Init_Threshold(&mCh[c].NoiseGate_Out, mParams.NG_Threshold);
 
-      const float input = inputs[c][s];
+      const float input = static_cast<float>(inputs[c][s]);
   
       if( params.footSw == 1 )
 	  {

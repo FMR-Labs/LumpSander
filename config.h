@@ -1,7 +1,7 @@
 #define PLUG_NAME "Lump Sander"
 #define PLUG_MFR "FMR-Labs"
-#define PLUG_VERSION_HEX 0x00010000
-#define PLUG_VERSION_STR "1.0.0"
+#define PLUG_VERSION_HEX 0x00010001
+#define PLUG_VERSION_STR "1.0.1"
 #define PLUG_UNIQUE_ID 'LpSr'
 #define PLUG_MFR_ID 'FMRL'
 #define PLUG_URL_STR "https://github.com/FMR-Labs"
@@ -38,6 +38,11 @@
 #define AUV2_VIEW_CLASS_STR "LumpSander_View"
 
 #define VST3_SUBCATEGORY "Fx|Dynamics"
+
+#define CLAP_MANUAL_URL "https://github.com/FMR-Labs/LumpSander"
+#define CLAP_SUPPORT_URL "https://github.com/FMR-Labs/LumpSander"
+#define CLAP_DESCRIPTION "Just a compressor."
+#define CLAP_FEATURES "audio-effect", "compressor", "mono", "stereo"
 
 #define APP_NUM_CHANNELS 2
 #define APP_N_VECTOR_WAIT 0
