@@ -3,6 +3,13 @@
 #include "IControls.h"
 #include "../FMR_Library/FMR_Pedal/PedalFactory.h"
 
+#ifdef __APPLE__
+  #include "mac_assets.h"
+  #define LOAD_BMP(file, data, n)     pGraphics->LoadBitmap(file, data, sizeof(data), n)
+#else
+  #define LOAD_BMP(file, data, n)     pGraphics->LoadBitmap(file, n)
+#endif
+
 // Levier 2 positions sur bitmap à 3 frames : ne s'arrête jamais au milieu.
 class IBSnapLeverControl : public iplug::igraphics::IBKnobControl
 {
@@ -29,13 +36,13 @@ void LumpSanderGUI::Build(iplug::igraphics::IGraphics* pGraphics, float x, float
 {
 	using namespace iplug::igraphics;
 
-	const IBitmap knobBitmap   = pGraphics->LoadBitmap(KNOB_NUM_FN, 101);
-	const IBitmap rotaryBitmap = pGraphics->LoadBitmap(ROTARY_8_FN, 8);
-	const IBitmap switchBitmap = pGraphics->LoadBitmap(SWITCH_H_FN, 3);
-	const IBitmap footswBitmap = pGraphics->LoadBitmap(FOOTSW_FN, 2);
-	const IBitmap boitierBitmap = pGraphics->LoadBitmap(BOITIER_FN, 1);
+	const IBitmap knobBitmap = LOAD_BMP(KNOB_NUM_FN, kKnobNum, 101);
+	const IBitmap rotaryBitmap = LOAD_BMP(ROTARY_8_FN, kRotary8, 8);
+	const IBitmap switchBitmap = LOAD_BMP(SWITCH_H_FN, kSwitchH, 3);
+	const IBitmap footswBitmap = LOAD_BMP(FOOTSW_FN, kFootSw, 2);
+	const IBitmap boitierBitmap = LOAD_BMP(BOITIER_FN, kBoitier, 1);
 
-	const IBitmap fondBitmap = pGraphics->LoadBitmap(LUMPSANDER_FN, 1);
+	const IBitmap fondBitmap = LOAD_BMP(LUMPSANDER_FN, kLumpSander, 1);
 
 	auto at = [&](const IRECT& r) { return r.GetTranslated(x, y); };
 

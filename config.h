@@ -1,7 +1,7 @@
 #define PLUG_NAME "Lump Sander"
 #define PLUG_MFR "FMR-Labs"
-#define PLUG_VERSION_HEX 0x00010001
-#define PLUG_VERSION_STR "1.0.1"
+#define PLUG_VERSION_HEX 0x00010002
+#define PLUG_VERSION_STR "1.0.2"
 #define PLUG_UNIQUE_ID 'LpSr'
 #define PLUG_MFR_ID 'FMRL'
 #define PLUG_URL_STR "https://github.com/FMR-Labs"
@@ -9,8 +9,8 @@
 #define PLUG_COPYRIGHT_STR "Copyright 2026 FMR"
 #define PLUG_CLASS_NAME LumpSander
 
-#define BUNDLE_NAME "Lump Sander"
-#define BUNDLE_MFR "FMR-Labs"
+#define BUNDLE_NAME "LumpSander"
+#define BUNDLE_MFR "FMRLabs"
 #define BUNDLE_DOMAIN "com"
 
 #define SHARED_RESOURCES_SUBPATH "Lump Sander"
